@@ -34,15 +34,21 @@ st.markdown("""
         border-radius: 10px;
         padding: 14px 18px;
     }
-    .req-box {
+    .req-box, .req-box * {
         background-color: #f0f4fa;
+        color: #1a1a1a !important;
+    }
+    .req-box {
         border-left: 4px solid #2563eb;
         padding: 14px 18px;
         border-radius: 6px;
         margin-bottom: 10px;
     }
-    .quote-box {
+    .quote-box, .quote-box * {
         background-color: #fff8e6;
+        color: #1a1a1a !important;
+    }
+    .quote-box {
         border-left: 4px solid #e0a800;
         padding: 14px 18px;
         border-radius: 6px;
