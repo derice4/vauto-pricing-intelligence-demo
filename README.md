@@ -1,5 +1,7 @@
 # Dealer Pricing Intelligence — BI Analyst Portfolio Demo
 
+**[🔗 Live demo](https://dealer-pricing-intelligence-demo.onrender.com)** — hosted on Render's free tier; may take 30-60 seconds to spin up if it's been idle.
+
 A BI Analyst portfolio project demonstrating dealer-facing pricing and
 inventory analytics — built to show the full loop of a real BI Analyst
 workflow, not just a dashboard.
@@ -32,12 +34,10 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Deploying to Streamlit Community Cloud
+## Deploying your own copy
+This runs on Render's free web service tier:
 1. Push this folder to a GitHub repo
-2. Go to https://share.streamlit.io, connect the repo, point to `app.py`
-3. Share the resulting `*.streamlit.app` link on your resume/LinkedIn or
-   in interviews when discussing customer-facing BI work and AI-assisted
-   prototyping
-
-## Live demo
-_Add your deployed Streamlit Cloud link here once available._
+2. On Render, create a **New Web Service**, connect the repo
+3. Build command: `pip install -r requirements.txt`
+4. Start command: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
+5. Instance type: Free
