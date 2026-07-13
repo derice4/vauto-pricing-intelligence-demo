@@ -301,10 +301,20 @@ with tab_dash:
     if len(sold) > 5:
         fig3 = px.scatter(
             sold, x="price_to_market_pct", y="days_in_inventory", color="segment",
-            trendline="ols",
             labels={"price_to_market_pct": "List price vs. market comp (%)", "days_in_inventory": "Days to sell"},
             opacity=0.6,
         )
+        # Manual OLS trendline via numpy (avoids the statsmodels/scipy dependency,
+        # which is a common memory/segfault culprit on constrained cloud environments)
+        x_vals = sold["price_to_market_pct"].to_numpy()
+        y_vals = sold["days_in_inventory"].to_numpy()
+        slope, intercept = np.polyfit(x_vals, y_vals, 1)
+        x_line = np.linspace(x_vals.min(), x_vals.max(), 50)
+        y_line = slope * x_line + intercept
+        fig3.add_trace(go.Scatter(
+            x=x_line, y=y_line, mode="lines", name="Trend",
+            line=dict(color="black", width=2, dash="dot"),
+        ))
         fig3.add_vline(x=0, line_dash="dash", line_color="gray")
         fig3.update_layout(height=400)
         st.plotly_chart(fig3, use_container_width=True)
