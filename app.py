@@ -1,6 +1,6 @@
 """
-Dealer Pricing Intelligence — a BI Analyst demo built for the vAuto
-Business Intelligence Analyst II role at Cox Automotive.
+Dealer Pricing Intelligence — a BI Analyst portfolio demo built to
+demonstrate dealer-facing pricing/inventory analytics workflows.
 
 This app is intentionally structured to mirror the job's actual workflow:
 a dealer brings a vague question, a BI analyst turns it into requirements,
@@ -74,8 +74,8 @@ df = load_data()
 # ---------------------------------------------------------------------------
 st.title("🚗 Dealer Pricing Intelligence")
 st.caption(
-    "A BI Analyst demo built around the vAuto Business Intelligence Analyst II role — "
-    "simulated dealer inventory data, no real dealer information."
+    "A BI Analyst portfolio demo — simulated dealer inventory data, "
+    "no real dealer information."
 )
 
 tab_ask, tab_dict, tab_dash, tab_ai = st.tabs([
@@ -98,8 +98,8 @@ with tab_dict:
 
     st.markdown("#### Source")
     st.markdown(
-        "- **Table:** `inventory_snapshot` (simulated stand-in for a vAuto-style unit-level "
-        "inventory feed)\n"
+        "- **Table:** `inventory_snapshot` (simulated stand-in for a dealer inventory "
+        "management platform's unit-level feed)\n"
         "- **Grain:** one row per VIN, refreshed daily as of the snapshot date\n"
         "- **Population:** used vehicles currently in stock or sold within the trailing period"
     )
@@ -111,7 +111,7 @@ with tab_dict:
         ("acquired_date", "Date the unit entered dealer inventory", "Start of aging clock"),
         ("acquisition_cost", "What the dealer paid to acquire the unit", "Used for gross profit calc"),
         ("appraisal_value", "Internal appraisal at intake", "Reference only, not used in pricing KPIs"),
-        ("market_comp_price", "Market comp benchmark price for equivalent units", "External/market benchmark, analogous to vAuto's competitive pricing data"),
+        ("market_comp_price", "Market comp benchmark price for equivalent units", "External/market benchmark, analogous to competitive pricing data from a dealer inventory platform"),
         ("list_price", "Dealer's current advertised price", "Set by dealer, editable"),
         ("price_to_market_pct", "(list_price / market_comp_price − 1) × 100", "Business logic — the core pricing-discipline metric"),
         ("price_position", "Overpriced (>+3%), Underpriced (<−3%), At Market (between)", "Business logic — thresholds set with GM input, tunable"),
@@ -132,7 +132,7 @@ with tab_dict:
 - **Why days-to-sell instead of days-in-inventory for sold units?** Once a unit sells, its aging
   clock stops; using days-in-inventory would understate how long overpriced units actually sat.
 - **Known limitation:** `market_comp_price` is a simulated benchmark for this demo. In production
-  this would map to vAuto's live competitive market data feed.
+  this would map to a real dealer inventory platform's live competitive market data feed.
     """)
 
 # ---------------------------------------------------------------------------
@@ -379,17 +379,17 @@ with tab_ai:
     st.markdown("""
 - Shows I can use AI tools (ChatGPT/Claude/Copilot) hands-on for prototyping — a **preferred qualification** in the JD
 - Demonstrates the full loop: ambiguous ask → requirements → documented data model → dashboard → actionable output
-- All of this is transferable to vAuto's actual stack (Power BI/Tableau, Snowflake) — the workflow doesn't change, just the tools
+- All of this is transferable to any BI stack (Power BI/Tableau, Snowflake) — the workflow doesn't change, just the tools
     """)
 
     st.success(
         "This entire demo — data generation, dashboard, and documentation — was built collaboratively "
-        "with Claude as part of interview preparation for the vAuto BI Analyst II role.",
+        "with Claude as a BI Analyst portfolio piece.",
         icon="✅",
     )
 
 st.divider()
 st.caption(
-    "Demo built for interview preparation — vAuto Business Intelligence Analyst II (Cox Automotive). "
-    "All data is synthetic and does not reflect any real dealer, customer, or Cox Automotive information."
+    "BI Analyst portfolio demo. "
+    "All data is synthetic and does not reflect any real dealer, customer, or company information."
 )

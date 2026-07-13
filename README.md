@@ -1,14 +1,16 @@
-# Dealer Pricing Intelligence — BI Analyst Demo
+# Dealer Pricing Intelligence — BI Analyst Portfolio Demo
 
-Built as interview preparation for the **vAuto Business Intelligence Analyst II**
-role (Cox Automotive).
+A BI Analyst portfolio project demonstrating dealer-facing pricing and
+inventory analytics — built to show the full loop of a real BI Analyst
+workflow, not just a dashboard.
 
 ## Why this demo
-The JD centers on a specific workflow: a dealer brings a vague question, you
-ask the right clarifying questions, translate that into a data product, and
-document the logic behind it — using AI tools to move fast along the way.
-This app is built to demonstrate that exact loop rather than just show a
-dashboard.
+A common gap between "can build a chart" and "can be a customer-facing BI
+Analyst" is the requirements work in between: taking a vague stakeholder
+question, asking the right clarifying questions, translating that into a
+scoped data product, and documenting the logic behind it — using AI tools
+to move fast along the way. This app is built to demonstrate that exact
+loop end-to-end.
 
 ## What's inside
 - **`data_gen.py`** — generates a synthetic used-vehicle inventory dataset
@@ -16,7 +18,7 @@ dashboard.
   overpriced units age longer and take longer to sell). No real dealer data
   is used anywhere.
 - **`app.py`** — the Streamlit app, with four tabs:
-  1. **The Ask → Requirements** — the simulated dealer conversation and how
+  1. **The Ask → Requirements** — a simulated dealer conversation and how
      it becomes a scoped requirement
   2. **Data Dictionary** — field-level definitions and business logic
   3. **Live Dashboard** — interactive pricing/aging analysis with filters
@@ -31,10 +33,11 @@ streamlit run app.py
 ```
 
 ## Deploying to Streamlit Community Cloud
-1. Push this folder to a GitHub repo (e.g. alongside your
-   `auction-labor-forecast-app` repo, or as its own repo like
-   `dealer-pricing-intelligence`)
-2. Go to https://streamlit.io/cloud, connect the repo, point to `app.py`
-3. Share the resulting `*.streamlit.app` link on your resume/LinkedIn and
-   bring it up in the interview when discussing the customer-facing and
-   AI-tooling parts of the JD
+1. Push this folder to a GitHub repo
+2. Go to https://share.streamlit.io, connect the repo, point to `app.py`
+3. Share the resulting `*.streamlit.app` link on your resume/LinkedIn or
+   in interviews when discussing customer-facing BI work and AI-assisted
+   prototyping
+
+## Live demo
+_Add your deployed Streamlit Cloud link here once available._
